@@ -173,6 +173,27 @@ By default, this uses ~citar-open-entry-in-file~, which will open the relevant b
 The other included option is ~citar-open-entry-in-zotero~, which will select the item in Zotero.
 Note that functionality depends on [[https://retorque.re/zotero-better-bibtex/][Better BibTeX]] (which you should be using anyway!).
 
+On Linux, if you installed Zotero manually from its tarball and Citar cannot
+open a reference in Zotero, check the default handler for ~zotero://~ links.
+Run this as your regular user in a terminal in your desktop session:
+
+#+begin_src sh
+xdg-mime query default x-scheme-handler/zotero
+#+end_src
+
+If Zotero is not the configured handler, first make sure its desktop launcher
+is installed using the [[https://www.zotero.org/support/installation#linux][Zotero installation instructions for Linux]].
+If that launcher is registered as ~zotero.desktop~ and you want it to handle
+these links, set it as the default and check the association again:
+
+#+begin_src sh
+xdg-mime default zotero.desktop x-scheme-handler/zotero
+xdg-mime query default x-scheme-handler/zotero
+#+end_src
+
+If your installation uses a different desktop entry ID, use that ID instead of
+~zotero.desktop~. There is no need to change a working association.
+
 ** Rich UI
 :PROPERTIES:
 :CUSTOM_ID: rich-ui
