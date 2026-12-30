@@ -399,7 +399,7 @@ or citation-reference."
     (delete-dups
      (org-element-map org-tree 'citation-reference
        (lambda (r) (org-element-property :key r))
-       org-tree))))
+       nil nil nil 'with-affiliated))))
 
 ;; most of this section is adapted from org-ref-cite
 
